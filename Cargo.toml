@@ -1,0 +1,47 @@
+[package]
+name = "azz-audio"
+version = "0.1.0"
+edition = "2024"
+description = "Azz Audio - lightweight Audacity-style audio editor (Stage 1: UI shell)"
+license = "MIT"
+
+[dependencies]
+# GUI (GPU accelerated - OpenGL through eframe/glow)
+eframe = { version = "0.37.0", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "clipboard",
+    "links",
+    "x11",
+    "wayland",
+] }
+egui = "0.37.0"
+
+# Persistence
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+
+# Native file dialogs
+rfd = "0.18"
+
+# HTTP (FFmpeg updater)
+ureq = "2"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# Reserved for the audio engine (Stages 2-6)
+cpal = "0.18"
+ringbuf = "0.6"
+memmap2 = "0.9"
+rayon = "1.12"
+bytemuck = "1.25"
+rustfft = "6.4"
+apodize = "1.0"
+dirs = "7"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[lints.cargo]
+unused_dependencies = "allow"
