@@ -551,7 +551,7 @@ impl AzzAudioApp {
                     "zoom_fit" => self.timeline.zoom_fit(self.timeline.last_view_width),
                     "preferences" => self.prefs.open = true,
                     "spectrogram" => self.set_status(
-                        "The spectrogram viewer is rendered in Stage 4 (settings are already in Preferences).",
+                        "O espectrograma é renderizado na Etapa 4 (configurações já estão em Preferências).",
                     ),
                     "split" => self.split_at_cursor(),
                     "cut" => self.cut_selection(),
@@ -571,12 +571,12 @@ impl AzzAudioApp {
     fn menu_bar(&mut self, ui: &mut Ui) {
         egui::MenuBar::new().ui(ui, |ui| {
             ui.menu_button("Arquivo", |ui| {
-                if ui.button("New Project").clicked() {
+                if ui.button("Novo Projeto").clicked() {
                     self.new_project();
                     ui.close();
                 }
                 ui.add_enabled(false, egui::Button::new("Open Project..."))
-                    .on_disabled_hover_text("Project files arrive in Stage 3.");
+                    .on_disabled_hover_text("Arquivos de projeto chegam na Etapa 3.");
                 if ui.button("Exportar Áudio...").clicked() {
                     self.export_audio();
                     ui.close();
@@ -593,7 +593,7 @@ impl AzzAudioApp {
                         if !files.is_empty() {
                             self.importing = true;
                             self.import_progress = 0.0;
-                            self.import_message = "Starting import...".to_string();
+                            self.import_message = "Iniciando importação...".to_string();
                             self.import_rx = Some(cache::start_import(
                                 self.ffmpeg.binary.clone(),
                                 std::path::PathBuf::from(&self.config.cache_dir),
@@ -606,14 +606,14 @@ impl AzzAudioApp {
                     ui.close();
                 }
                 ui.add_enabled(false, egui::Button::new("Export Audio..."))
-                    .on_disabled_hover_text("FFmpeg export arrives in Stage 6.");
+                    .on_disabled_hover_text("Exportação FFmpeg chega na Etapa 6.");
                 ui.separator();
-                if ui.button("Preferences...").clicked() {
+                if ui.button("Preferências...").clicked() {
                     self.prefs.open = true;
                     ui.close();
                 }
                 ui.separator();
-                if ui.button("Quit").clicked() {
+                if ui.button("Sair").clicked() {
                     ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
                     ui.close();
                 }
@@ -629,18 +629,18 @@ impl AzzAudioApp {
                 if ui.button("Excluir").clicked() { self.delete_selection(); ui.close(); }
                 if ui.button("Dividir no Cursor    Ctrl+I").clicked() { self.split_at_cursor(); ui.close(); }
                 ui.separator();
-                if ui.button("Preferences...").clicked() {
+                if ui.button("Preferências...").clicked() {
                     self.prefs.open = true;
                     ui.close();
                 }
             });
 
             ui.menu_button("Selecionar", |ui| {
-                if ui.button("All").clicked() {
+                if ui.button("Tudo").clicked() {
                     self.timeline.set_selection(0, self.timeline.project_len);
                     ui.close();
                 }
-                if ui.button("None").clicked() {
+                if ui.button("Nenhum").clicked() {
                     self.timeline.has_selection = false;
                     self.timeline.selection_start = 0;
                     self.timeline.selection_end = 0;
@@ -691,11 +691,11 @@ impl AzzAudioApp {
                     ui.close();
                 }
                 ui.separator();
-                if ui.button("Go to Start").clicked() {
+                if ui.button("Ir para o Início").clicked() {
                     self.timeline.playhead = 0;
                     ui.close();
                 }
-                if ui.button("Go to End").clicked() {
+                if ui.button("Ir para o Fim").clicked() {
                     self.timeline.playhead = self.timeline.project_len;
                     ui.close();
                 }
@@ -706,12 +706,12 @@ impl AzzAudioApp {
 
             ui.menu_button("Faixas", |ui| {
                 ui.add_enabled(false, egui::Button::new("Add New Stereo Track"))
-                    .on_disabled_hover_text("Track engine arrives in Stage 2.");
+                    .on_disabled_hover_text("Motor de faixas chega na Etapa 2.");
                 ui.add_enabled(false, egui::Button::new("Add New Mono Track"))
-                    .on_disabled_hover_text("Track engine arrives in Stage 2.");
+                    .on_disabled_hover_text("Motor de faixas chega na Etapa 2.");
                 ui.separator();
                 ui.add_enabled(false, egui::Button::new("Remove Track"))
-                    .on_disabled_hover_text("Track engine arrives in Stage 2.");
+                    .on_disabled_hover_text("Motor de faixas chega na Etapa 2.");
             });
 
             ui.menu_button("Gerar", |ui| {
@@ -739,7 +739,7 @@ impl AzzAudioApp {
             });
 
             ui.menu_button("Ajuda", |ui| {
-                if ui.button("About Azz Audio").clicked() {
+                if ui.button("Sobre o Azz Audio").clicked() {
                     self.about_open = true;
                     ui.close();
                 }
@@ -757,7 +757,7 @@ impl AzzAudioApp {
                 theme::TEXT,
                 true,
                 false,
-                "Skip to Start (Home)",
+                "Ir para o Início (Home)",
             )
             .clicked()
             {
@@ -784,7 +784,7 @@ impl AzzAudioApp {
                 theme::TEXT,
                 true,
                 false,
-                "Skip to End (End)",
+                "Ir para o Fim (End)",
             )
             .clicked()
             {
@@ -799,7 +799,7 @@ impl AzzAudioApp {
                 theme::RECORD_RED,
                 false,
                 false,
-                "Record - available in Stage 5",
+                "Gravar - disponível na Etapa 5",
             );
             icons::icon_button(
                 ui,
@@ -807,7 +807,7 @@ impl AzzAudioApp {
                 theme::TEXT,
                 false,
                 false,
-                "Loop Play - available in Stage 5",
+                "Reprodução em Loop - disponível na Etapa 5",
             );
 
             ui.separator();
@@ -892,7 +892,7 @@ impl AzzAudioApp {
 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
-                    .add(egui::Button::new("Preferences").min_size(egui::vec2(84.0, 22.0)))
+                    .add(egui::Button::new("Preferências").min_size(egui::vec2(84.0, 22.0)))
                     .clicked()
                 {
                     self.prefs.open = true;
@@ -1016,10 +1016,10 @@ impl eframe::App for AzzAudioApp {
                             speed_ratio: 1.0,
                         });
                         self.project.tracks.push(track);
-                        self.set_status(format!("Imported audio ({} samples).", src_id));
+                        self.set_status(format!("Áudio importado ({} samples).", src_id));
                     }
                     Ok(ImportMsg::Failed { file, error }) => {
-                        self.set_status(format!("Import failed for {file}: {error}"));
+                        self.set_status(format!("Falha ao importar {file}: {error}"));
                     }
                     Ok(ImportMsg::AllDone) => {
                         finished = true;

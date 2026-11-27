@@ -500,14 +500,14 @@ pub fn show(ui: &mut Ui, state: &mut TimelineState, config: &Config, rate: u32, 
         ui.painter().text(
             wave_rect.center() - vec2(0.0, 8.0),
             Align2::CENTER_CENTER,
-            "No audio loaded",
+            "Nenhum áudio carregado",
             FontId::proportional(13.0),
             Color32::from_rgb(0x6E, 0x6E, 0x6E),
         );
         ui.painter().text(
             wave_rect.center() + vec2(0.0, 10.0),
             Align2::CENTER_CENTER,
-            "File > Import Audio",
+            "Arquivo > Importar Áudio",
             FontId::proportional(10.5),
             Color32::from_rgb(0x86, 0x86, 0x86),
         );

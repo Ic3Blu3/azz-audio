@@ -29,12 +29,27 @@ pub enum DownloadMsg {
 
 pub fn resolve_binary(cfg: &FfmpegConfig) -> String {
     match cfg.mode {
-        FfmpegMode::System => "ffmpeg".to_string(),
+        FfmpegMode::System => {
+            // Prefer a bundled FFmpeg next to the executable, if present.
+            let bundled = crate::config::app_dir().join("ffmpeg").join(if cfg!(windows) { "ffmpeg.exe" } else { "ffmpeg" });
+            if bundled.exists() {
+                bundled.to_string_lossy().to_string()
+            } else {
+                "ffmpeg".to_string()
+            }
+        }
         FfmpegMode::Custom => {
             let custom = cfg.custom_path.trim();
             if custom.is_empty() {
                 "ffmpeg".to_string()
             } else {
+                let p = std::path::Path::new(custom);
+                if p.is_relative() {
+                    let joined = crate::config::app_dir().join(p);
+                    if joined.exists() {
+                        return joined.to_string_lossy().to_string();
+                    }
+                }
                 custom.to_string()
             }
         }

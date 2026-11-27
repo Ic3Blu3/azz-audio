@@ -32,10 +32,10 @@ impl PrefsTab {
 
     fn label(self) -> &'static str {
         match self {
-            PrefsTab::Shortcuts => "Keyboard Shortcuts",
-            PrefsTab::Cache => "Cache Storage",
-            PrefsTab::Spectrogram => "Spectrogram Quality",
-            PrefsTab::Ffmpeg => "FFmpeg Library",
+            PrefsTab::Shortcuts => "Atalhos de Teclado",
+            PrefsTab::Cache => "Armazenamento de Cache",
+            PrefsTab::Spectrogram => "Qualidade do Espectrograma",
+            PrefsTab::Ffmpeg => "Biblioteca FFmpeg",
         }
     }
 }
@@ -101,7 +101,7 @@ pub fn poll_download(
                         error: None,
                     };
                     state.update_progress = 1.0;
-                    state.update_message = "FFmpeg updated successfully.".to_string();
+                    state.update_message = "FFmpeg atualizado com sucesso.".to_string();
                     state.updating = false;
                     finished = true;
                     dirty = true;
@@ -115,7 +115,7 @@ pub fn poll_download(
                 Err(std::sync::mpsc::TryRecvError::Disconnected) => {
                     if state.updating {
                         state.updating = false;
-                        state.update_message = "The updater stopped unexpectedly.".to_string();
+                        state.update_message = "O atualizador parou inesperadamente.".to_string();
                     }
                     finished = true;
                     break;
@@ -241,7 +241,7 @@ pub fn show(
 fn shortcuts_tab(ui: &mut Ui, state: &mut PrefsState, config: &mut Config) -> bool {
     let mut dirty = false;
 
-    ui.label("Click a shortcut button, then press the new key combination. Press Esc to cancel.");
+    ui.label("Clique em um atalho e pressione a nova combinação de teclas. Pressione Esc para cancelar.");
     ui.add_space(4.0);
 
     egui::Grid::new("shortcuts_grid")
@@ -277,7 +277,7 @@ fn shortcuts_tab(ui: &mut Ui, state: &mut PrefsState, config: &mut Config) -> bo
 fn cache_tab(ui: &mut Ui, ctx: &egui::Context, state: &mut PrefsState, config: &mut Config) -> bool {
     let mut dirty = false;
 
-    ui.label("Cache directory (decoded PCM and peak files):");
+    ui.label("Pasta de cache (PCM decodificado e arquivos de peaks):");
     ui.horizontal(|ui| {
         ui.add(
             egui::Label::new(RichText::new(&config.cache_dir).monospace())
@@ -332,7 +332,7 @@ fn cache_tab(ui: &mut Ui, ctx: &egui::Context, state: &mut PrefsState, config: &
             if ui.button("Yes, clear").clicked() {
                 match config::clear_dir(Path::new(&config.cache_dir)) {
                     Ok(()) => {
-                        state.cache_message = "Cache cleared.".to_string();
+                        state.cache_message = "Cache limpo.".to_string();
                         state.cache_size = 0;
                     }
                     Err(error) => state.cache_message = error,
